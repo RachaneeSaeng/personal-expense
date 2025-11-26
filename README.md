@@ -27,3 +27,26 @@ You can check out the [create-t3-app GitHub repository](https://github.com/t3-os
 ## How do I deploy this?
 
 Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+
+---
+
+## Deploy database change
+### Change and test locally
+Update the `prisma/schema.prisma` file and run
+`pnpm db:generate --name xxx`
+to create migration script and apply the change locally.
+Note: Ensure the `.env` point to local instances.
+Verify the change via prima studio
+`pnpm db:studio`
+
+### Change on Prod
+Change the `.env` file to point to Prod (by uncommenting the buttom part).
+Then run
+`pnpm db:migrate`
+then check on [Vercel dashboard](https://vercel.com/xxxx/stores/integration/store_pYSoC30fz7Hov9aP/guides).
+
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
